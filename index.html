@@ -22,6 +22,8 @@
 {"@context":"https://schema.org","@type":"Person","name":"Muhammad Faisal Anwar Khan","jobTitle":"Data & AI Consultant","url":"https://faisalakk.github.io/","image":"https://faisalakk.github.io/faisal.jpg","address":{"@type":"PostalAddress","addressLocality":"Islamabad","addressCountry":"PK"},"alumniOf":{"@type":"CollegeOrUniversity","name":"National University of Sciences and Technology (NUST)"},"worksFor":{"@type":"Organization","name":"AethelosHub","url":"https://aetheloshub.vercel.app/"},"sameAs":["https://www.linkedin.com/in/faisal-khan-a168bb314","https://github.com/FaisalAKK"],"knowsAbout":["SQL","Python","Tableau","Power BI","ETL","Data Warehousing","Snowflake","Google Cloud Platform"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="image" href="faisal-cutout.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -67,7 +69,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.015
 .link:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- Header ---------- */
-.site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--border)}
+.site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 96%,transparent);border-bottom:1px solid var(--border)}
 .hdr{display:flex;align-items:center;gap:24px;height:72px}
 .id{display:flex;align-items:center;gap:12px;text-decoration:none;cursor:pointer;background:none;border:0;text-align:left;flex-shrink:0}
 .mono.av{border-radius:50%;padding:0;overflow:hidden;background:var(--brand-soft);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--brand);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
@@ -241,7 +243,9 @@ main{overflow-x:clip}
 @media(max-width:560px){.facts div{padding-right:16px;margin-right:16px}}
 
 /* portrait: designed for a background-removed PNG, falls back gracefully */
-.portrait{position:relative;width:100%;max-width:460px;aspect-ratio:4/5;margin-inline:auto}
+.portrait{position:relative;width:100%;max-width:460px;aspect-ratio:4/5;margin-inline:auto;will-change:transform;contain:layout}
+.portrait .cut,.portrait .disc{will-change:translate}
+.portrait img{will-change:transform}
 .portrait .disc{position:absolute;left:9%;right:9%;top:30%;bottom:0;border-radius:999px 999px 0 0;background:linear-gradient(180deg,var(--brand-soft),color-mix(in srgb,var(--brand) 28%,var(--brand-soft)))}
 .portrait .disc::before{content:"";position:absolute;inset:-14px;border-radius:inherit;border:1px solid var(--border-strong);border-bottom:0;opacity:.7}
 .portrait .cut{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 84%,transparent 100%)}
@@ -513,7 +517,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin-top:6px}
     </div>
     <div class="portrait" id="portrait">
       <div class="disc"></div>
-      <div class="cut"><img id="photo" src="faisal-cutout.png" alt="Portrait of Muhammad Faisal Anwar Khan"></div>
+      <div class="cut"><picture><source srcset="faisal-cutout.webp" type="image/webp"><img id="photo" src="faisal-cutout.png" alt="Portrait of Muhammad Faisal Anwar Khan" width="1200" height="1600" fetchpriority="high" decoding="async"></picture></div>
       <div class="badge b1"><b>SQL · Power BI · Tableau</b><span>Data &amp; analytics</span></div>
       <div class="badge b2"><b>+15% productivity</b><span>from AI usage analytics</span></div>
       <div class="badge b3"><b>Adastria · Nestlé · P&amp;G</b><span>brands I've delivered for</span></div>
@@ -908,9 +912,9 @@ function go(id,push=true,how='slide'){
  if(still)return show(id,push);
  if(how==='curtain')return curtain(id,push);
  const dir=idx(id)>idx(from)?1:-1,old=$('#p-'+from);busy=true;
- old.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-28*dir}px)`}],{duration:170,easing:'ease-in'}).onfinish=()=>{
+ old.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-28*dir}px)`}],{duration:110,easing:'ease-in'}).onfinish=()=>{
   show(id,push);busy=false;
-  $('#p-'+id).animate([{opacity:0,transform:`translateX(${36*dir}px)`},{opacity:1,transform:'none'}],{duration:480,easing:EASE});
+  $('#p-'+id).animate([{opacity:0,transform:`translateX(${24*dir}px)`},{opacity:1,transform:'none'}],{duration:280,easing:EASE});
  };
 }
 function curtain(id,push){
@@ -919,15 +923,15 @@ function curtain(id,push){
  $('#cuTitle').textContent=label(id);$('#cuTease').textContent=TEASE[id];
  c.classList.add('on');
  const kids=[$('#cuStep'),$('#cuTitle'),$('#cuTease')];
- c.animate([{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:520,easing:'cubic-bezier(.7,0,.25,1)',fill:'forwards'}).onfinish=()=>{
+ c.animate([{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:320,easing:'cubic-bezier(.7,0,.25,1)',fill:'forwards'}).onfinish=()=>{
   show(id,push);
   setTimeout(()=>{
-   kids.forEach((k,j)=>k.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-24px)'}],{duration:300,delay:j*40,easing:'ease-in',fill:'forwards'}));
-   const a=c.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 100% 0)'}],{duration:620,delay:160,easing:'cubic-bezier(.7,0,.25,1)',fill:'forwards'});
+   kids.forEach((k,j)=>k.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-24px)'}],{duration:200,delay:j*30,easing:'ease-in',fill:'forwards'}));
+   const a=c.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 100% 0)'}],{duration:380,delay:80,easing:'cubic-bezier(.7,0,.25,1)',fill:'forwards'});
    a.onfinish=()=>{c.classList.remove('on');c.getAnimations().forEach(x=>x.cancel());kids.forEach(k=>k.getAnimations().forEach(x=>x.cancel()));busy=false};
-  },420);
+  },180);
  };
- kids.forEach((k,j)=>k.animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:600,delay:260+j*70,easing:EASE,fill:'backwards'}));
+ kids.forEach((k,j)=>k.animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:380,delay:140+j*50,easing:EASE,fill:'backwards'}));
 }
 function show(id,push=true){
  const prev=current;current=id;
@@ -968,7 +972,6 @@ const seenCount=()=>TABS.filter(([id])=>(J[id]||0)>=.9).length;
 function panelProgress(){const p=$('#p-'+current);if(!p)return 0;const top=p.getBoundingClientRect().top+scrollY,h=p.offsetHeight;return Math.max(0,Math.min(1,(scrollY+innerHeight-top)/h))}
 function track(){
  if(!current)return;
- if(current==='experience')$$('#roles .roleitem').forEach(r=>r.classList.toggle('lit',r.getBoundingClientRect().top<innerHeight*.62));
  /* Overview is the starting point: it is checked off when you leave it for the next stop */
  if(current==='overview')return;
  /* any other stop is complete when you reach its end (the next-stop card); until then the header bar shows how far you are */
@@ -992,6 +995,9 @@ function paintJourney(){
  if(!celebrated&&n===TABS.length){celebrated=true;segs.classList.add('done');setTimeout(()=>toast("Journey complete. Thanks for exploring every stop!"),400)}
 }
 $('#jmPath').insertAdjacentHTML('beforeend',TABS.map(([id,l])=>`<li data-s="${id}"><button data-jump="${id}"><i class="jm-dot"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i><b>${l}<em class="jm-here">You are here</em></b><span>${TEASE[id]}</span></button></li>`).join(''));
+const litIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('lit',e.boundingClientRect.top<innerHeight*.62)),{rootMargin:'0px 0px -38% 0px'});
+const watchLit=()=>{litIO.disconnect();$$('#roles .roleitem').forEach(r=>litIO.observe(r))};
+new MutationObserver(watchLit).observe($('#roles'),{childList:true});watchLit();
 let tq=0;addEventListener('scroll',()=>{if(!tq)tq=requestAnimationFrame(()=>{tq=0;track()})},{passive:true});
 addEventListener('resize',paintJourney);
 /* nudge the next-stop card the first time it scrolls into view */
@@ -1154,7 +1160,7 @@ $('#ctForm').addEventListener('submit',async e=>{
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EASE='cubic-bezier(.2,.8,.2,1)';
 let motionReady=false;
-function rise(els,{y=18,dur=700,delay=0,step=70}={}){
+function rise(els,{y=18,dur=450,delay=0,step=45}={}){
  if(calm())return;
  els.forEach((e,i)=>e&&e.animate([{opacity:0,transform:`translateY(${y}px)`},{opacity:1,transform:'none'}],{duration:dur,delay:delay+i*step,easing:EASE,fill:'backwards'}));
 }
@@ -1190,13 +1196,13 @@ function heroIntro(){
 /* portrait follows the mouse a little (mouse users only) */
 if(matchMedia('(pointer: fine)').matches){
  const por=$('#portrait'),hero=$('.hero');
- hero.addEventListener('pointermove',e=>{if(calm())return;const r=hero.getBoundingClientRect();por.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*2);por.style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*2)});
+ let pf=0,pe=null;hero.addEventListener('pointermove',e=>{if(calm())return;pe=e;if(pf)return;pf=requestAnimationFrame(()=>{pf=0;const r=hero.getBoundingClientRect();por.style.setProperty('--mx',((pe.clientX-r.left)/r.width-.5)*2);por.style.setProperty('--my',((pe.clientY-r.top)/r.height-.5)*2)})},{passive:true});
  hero.addEventListener('pointerleave',()=>{por.style.setProperty('--mx',0);por.style.setProperty('--my',0)});
 }
 
 /* ===================== PAGE CHOREOGRAPHY (GSAP) ===================== */
 const G=!!(window.gsap&&window.ScrollTrigger);
-if(G){gsap.registerPlugin(ScrollTrigger);ScrollTrigger.addEventListener('refresh',()=>{if(performance.now()<landUntil&&scrollY)scrollTo({top:0,behavior:'instant'})})}
+if(G){gsap.registerPlugin(ScrollTrigger);gsap.globalTimeline.timeScale(1.6);gsap.ticker.lagSmoothing(500,33);ScrollTrigger.config({ignoreMobileResize:true});ScrollTrigger.addEventListener('refresh',()=>{if(performance.now()<landUntil&&scrollY)scrollTo({top:0,behavior:'instant'})})}
 let pctx=null;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 /* wrap each word: 'mask' = word rises out of a clip; 'sw' = word lights up */
@@ -1342,13 +1348,16 @@ if(G){
  let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>ScrollTrigger.refresh(),180)}).observe($('main'));
  /* cards lean toward the mouse */
  if(matchMedia('(pointer: fine)').matches){
-  let tiltEl=null;
+  let tiltEl=null,tiltRect=null;
+  const TQ=new WeakMap();
+  const tilt=c=>{let q=TQ.get(c);if(!q){gsap.set(c,{transformPerspective:900});const o={duration:.45,ease:'power2.out'};q={rx:gsap.quickTo(c,'rotateX',o),ry:gsap.quickTo(c,'rotateY',o)};q.reset=()=>{q.rx(0);q.ry(0)};TQ.set(c,q)}return q};
+  addEventListener('scroll',()=>{if(tiltEl)tiltRect=tiltEl.getBoundingClientRect()},{passive:true});
   document.addEventListener('pointermove',e=>{
    const c=e.target.closest('.case,.product,.skill,.cert,.degree');
-   if(c!==tiltEl){if(tiltEl)gsap.to(tiltEl,{rotateX:0,rotateY:0,duration:.7,ease:'power3.out'});tiltEl=c}
+   if(c!==tiltEl){if(tiltEl)tilt(tiltEl).reset();tiltEl=c;if(c)tiltRect=c.getBoundingClientRect()}
    if(!c||calm()||c.dataset.flipping)return;
-   const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-   gsap.to(c,{rotateY:x*9,rotateX:-y*9,transformPerspective:900,duration:.5,ease:'power2.out',overwrite:'auto'});
+   const r=tiltRect,x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,q=tilt(c);
+   q.ry(x*9);q.rx(-y*9);
   },{passive:true});
  }
 }
@@ -1360,7 +1369,7 @@ function heroIntroG(){
  tl.from('#portrait .disc',{scaleY:0,transformOrigin:'50% 100%',duration:1.3,ease:'expo.inOut'},0)
    .add(()=>por.classList.remove('pre'),.6)
    .from('#portrait .cut',{clipPath:'inset(100% 0 0 0)',y:70,duration:1.5},.45)
-   .from('#photo',{scale:1.9,filter:'blur(8px)',duration:1.7,clearProps:'filter'},.45)
+   .from('#photo',{scale:1.75,opacity:0,duration:1.5,clearProps:'opacity'},.45)
    .from('#portrait .b1',{x:-80,y:20,rotation:-8,opacity:0,duration:1.1,ease:'back.out(1.6)',clearProps:'transform'},1.15)
    .from('#portrait .b2',{x:80,y:20,rotation:8,opacity:0,duration:1.1,ease:'back.out(1.6)',clearProps:'transform'},1.3)
    .from('#portrait .b3',{y:-50,scale:.8,opacity:0,duration:1.1,ease:'back.out(1.6)',clearProps:'transform'},1.45)
