@@ -2,6 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(location.hash||'#overview')==='#overview'){document.documentElement.classList.add('intro-wait');setTimeout(()=>document.documentElement.classList.remove('intro-wait'),2500)}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammad Faisal Anwar Khan · Data &amp; AI Consultant</title>
 <meta name="description" content="Muhammad Faisal Anwar Khan, Data &amp; AI Consultant: helping companies adopt data and AI and grow, with +10% e-commerce sales and 15% higher productivity delivered. Founder of AethelosHub.">
@@ -83,7 +84,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.015
 .nav button{background:none;border:0;cursor:pointer;padding:10px 12px;font-size:14.5px;font-weight:500;color:var(--text-2);border-radius:8px;white-space:nowrap;transition:color .2s,background-color .2s}
 .nav button:hover{color:var(--text);background:var(--surface-2)}
 .nav button[aria-selected="true"]{color:var(--text);font-weight:600}
-.nav .bar{position:absolute;bottom:0;height:2px;background:var(--brand);border-radius:2px;transition:left .3s ease,width .3s ease}
+.nav .bar{position:absolute;bottom:0;left:0;width:100px;height:2px;background:var(--brand);transform-origin:0 0;will-change:transform;transition:transform .3s ease}
 .hdr-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
 .icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--surface);display:grid;place-items:center;cursor:pointer;color:var(--text-2);transition:.2s}
 .icon-btn:hover{color:var(--text);border-color:var(--border-strong)}
@@ -469,6 +470,7 @@ input[type=range]{width:100%;accent-color:var(--brand);margin-top:6px}
 
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:500;z-index:100;transition:transform .3s;pointer-events:none}
 #toast.show{transform:translate(-50%,0)}
+.intro-wait .hero{visibility:hidden}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.site-header,.site-footer,.pager,.demos{display:none}.panel{display:block!important}}
 </style>
@@ -901,7 +903,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
 let landUntil=0;
 function toTopNow(){landUntil=performance.now()+900;document.activeElement?.blur?.();scrollTo({top:0,left:0,behavior:'instant'});
  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(performance.now()<landUntil)scrollTo({top:0,behavior:'instant'})}))}
-function moveBar(){const b=nav.querySelector('[aria-selected="true"]');if(!b)return;bar.style.left=(b.offsetLeft+12)+'px';bar.style.width=(b.offsetWidth-24)+'px'}
+function moveBar(){const b=nav.querySelector('[aria-selected="true"]');if(!b)return;bar.style.transform=`translateX(${b.offsetLeft+12}px) scaleX(${(b.offsetWidth-24)/100})`}
 /* how a tab change looks: 'slide' (tabs, keys, swipe), 'curtain' (journey moves), or instant */
 let busy=false;
 function go(id,push=true,how='slide'){
@@ -944,6 +946,7 @@ function show(id,push=true){
  if(push)history.replaceState(null,'','#'+id);
  if(id==='projects')drawBE();
  if(motionReady)revealPanel(id);
+ if(G&&BUILT[id])ScrollTrigger.refresh();
  requestAnimationFrame(()=>{track();paintJourney()});
  document.title=(id==='overview'?'':TABS.find(t=>t[0]===id)[1]+' · ')+'Muhammad Faisal Anwar Khan';
 }
@@ -1202,8 +1205,8 @@ if(matchMedia('(pointer: fine)').matches){
 
 /* ===================== PAGE CHOREOGRAPHY (GSAP) ===================== */
 const G=!!(window.gsap&&window.ScrollTrigger);
-if(G){gsap.registerPlugin(ScrollTrigger);gsap.globalTimeline.timeScale(1.6);gsap.ticker.lagSmoothing(500,33);ScrollTrigger.config({ignoreMobileResize:true});ScrollTrigger.addEventListener('refresh',()=>{if(performance.now()<landUntil&&scrollY)scrollTo({top:0,behavior:'instant'})})}
-let pctx=null;
+if(G){gsap.registerPlugin(ScrollTrigger);gsap.globalTimeline.timeScale(1.6);gsap.ticker.lagSmoothing(100,33);ScrollTrigger.config({ignoreMobileResize:true});ScrollTrigger.addEventListener('refresh',()=>{if(performance.now()<landUntil&&scrollY)scrollTo({top:0,behavior:'instant'})})}
+const BUILT={};
 const rnd=(a,b)=>a+Math.random()*(b-a);
 /* wrap each word: 'mask' = word rises out of a clip; 'sw' = word lights up */
 function splitWords(el,kind){
@@ -1330,9 +1333,8 @@ const CHOREO={
  },
 };
 function buildPanel(id){
- if(pctx){pctx.revert();pctx=null}
- const P=$('#p-'+id);if(!P)return;
- pctx=gsap.context(()=>{
+ const P=$('#p-'+id);if(!P||BUILT[id])return;
+ BUILT[id]=gsap.context(()=>{
   const ph=P.querySelector(':scope > .ph');
   if(ph){maskIn(ph.querySelector('h2'),{delay:.05});gsap.from(splitWords(ph.querySelector('p'),'sw'),{opacity:0,y:10,duration:.6,ease:'power2.out',stagger:.012,delay:.3})}
   (CHOREO[id]||(()=>{}))(P);
@@ -1345,7 +1347,7 @@ if(G){
  /* timeline rail beside the roles (kept outside #roles so filtering doesn't remove it) */
  const roles=$('#roles'),rail=el('div',{class:'tl'});roles.before(rail);rail.append(el('span',{class:'tl-line'},'<i></i>'),roles);
  /* layout changes (open a role, filter) -> re-measure scroll positions */
- let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>ScrollTrigger.refresh(),180)}).observe($('main'));
+ let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!busy)ScrollTrigger.refresh()},450)}).observe($('main'));
  /* cards lean toward the mouse */
  if(matchMedia('(pointer: fine)').matches){
   let tiltEl=null,tiltRect=null;
@@ -1368,7 +1370,7 @@ function heroIntroG(){
  /* the photo: arch grows, picture rises through it, outline settles, badges fly in then float */
  tl.from('#portrait .disc',{scaleY:0,transformOrigin:'50% 100%',duration:1.3,ease:'expo.inOut'},0)
    .add(()=>por.classList.remove('pre'),.6)
-   .from('#portrait .cut',{clipPath:'inset(100% 0 0 0)',y:70,duration:1.5},.45)
+   .from('#portrait .cut',{y:90,opacity:0,duration:1.3,clearProps:'opacity'},.45)
    .from('#photo',{scale:1.75,opacity:0,duration:1.5,clearProps:'opacity'},.45)
    .from('#portrait .b1',{x:-80,y:20,rotation:-8,opacity:0,duration:1.1,ease:'back.out(1.6)',clearProps:'transform'},1.15)
    .from('#portrait .b2',{x:80,y:20,rotation:8,opacity:0,duration:1.1,ease:'back.out(1.6)',clearProps:'transform'},1.3)
@@ -1410,6 +1412,7 @@ document.addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();flip(b.closest('.flip-card'));
 });
 function unflipAll(root){if(!root)return;root.querySelectorAll('.flip-card').forEach(c=>{
+ if(!c.classList.contains('flipped')&&!c.dataset.flipping)return;
  if(window.gsap)gsap.killTweensOf(c,'rotateY');delete c.dataset.flipping;if(window.gsap)gsap.set(c,{rotateY:0});
  if(!c.classList.contains('flipped'))return;
  c.classList.remove('flipped');const f=c.querySelector(':scope > .front'),b=c.querySelector(':scope > .back');f.hidden=false;b.hidden=true;b.style.minHeight='';
@@ -1464,7 +1467,8 @@ $$('.demos .demo').forEach((c,i)=>makeFlip(c,DEMOBACK[i]+backFoot,c.querySelecto
 applyTheme(store.get('fk-theme','dark'));
 go(location.hash.slice(1)||'overview',false);
 paintJourney();
-if(current==='overview')heroIntro();
+const startIntro=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{const w=document.documentElement.classList.contains('intro-wait');document.documentElement.classList.remove('intro-wait');if(w&&current==='overview')heroIntro()}));
+if(current==='overview'){if(document.documentElement.classList.contains('intro-wait'))Promise.race([document.fonts?document.fonts.ready:0,new Promise(r=>setTimeout(r,900))]).then(startIntro);else heroIntro()}
 revealPanel(current);
 if(G&&!calm())maskIn($('.ft-cta h2'),{scrollTrigger:{trigger:'.ft-cta',start:'top 92%',toggleActions:'play none none reset'}});
 motionReady=true;
